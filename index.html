@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admirable Souls - Every Child Deserves a Future</title>
+  <meta name="description" content="Providing shelter, education, and care for children in crisis. Make a donation today.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0B0F1C;
+      --bg-secondary: #141B2C;
+      --accent: #D4A24F;
+      --accent-hover: #E5B35F;
+      --text-primary: #F4F6FF;
+      --text-secondary: #A7B1C8;
+      --border: rgba(244, 246, 255, 0.08);
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    h1, h2, h3, h4 { font-family: 'Sora', sans-serif; font-weight: 700; line-height: 1.1; }
+    
+    .micro-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    
+    /* Navigation */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(11, 15, 28, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+    }
+    
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+    
+    .logo-icon {
+      width: 40px; height: 40px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .logo-text {
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      color: white;
+      font-size: 1.1rem;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    
+    .nav-links a:hover { color: white; }
+    
+    .nav-cta {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-family: 'Sora', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      text-decoration: none;
+    }
+    
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg-primary);
+    }
+    
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 1px solid var(--border);
+    }
+    
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+    }
+    
+    .hero-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    
+    .hero-card {
+      background: var(--bg-secondary);
+      border-radius: 24px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      min-height: 70vh;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+    }
+    
+    .hero-images {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 4px;
+      background: var(--bg-primary);
+    }
+    
+    .hero-image {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .hero-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, transparent, var(--bg-secondary));
+    }
+    
+    .hero-content {
+      padding: 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: white;
+      margin-bottom: 1.5rem;
+    }
+    
+    .hero h1 span { color: var(--accent); }
+    
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      max-width: 500px;
+      margin-bottom: 2rem;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    /* Sections */
+    .section {
+      padding: 6rem 2rem;
+    }
+    
+    .section-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .section-header {
+      margin-bottom: 3rem;
+    }
+    
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: white;
+      margin-bottom: 1rem;
+    }
+    
+    .section-header p {
+      color: var(--text-secondary);
+      max-width: 600px;
+    }
+    
+    /* Cards */
+    .card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem;
+      transition: transform 0.2s;
+    }
+    
+    .card:hover { transform: translateY(-4px); }
+    
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(212, 162, 79, 0.1);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    
+    .feature-icon svg {
+      width: 28px;
+      height: 28px;
+      color: var(--accent);
+    }
+    
+    .card h3 {
+      color: white;
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    
+    .card p {
+      color: var(--text-secondary);
+    }
+    
+    /* Split Section */
+    .split-section {
+      padding: 6rem 2rem;
+    }
+    
+    .split-card {
+      background: var(--bg-secondary);
+      border-radius: 24px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: 1200px;
+      margin: 0 auto;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+    }
+    
+    .split-image {
+      position: relative;
+      min-height: 400px;
+    }
+    
+    .split-image img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .split-content {
+      padding: 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .gold-square {
+      width: 56px;
+      height: 56px;
+      background: var(--accent);
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+    }
+    
+    .split-content h2 {
+      font-size: clamp(2rem, 4vw, 2.5rem);
+      color: white;
+      margin-bottom: 1rem;
+    }
+    
+    .split-content p {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+    
+    .check-list {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+    
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+    
+    .check-list li::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+    
+    .stat-number {
+      font-family: 'Sora', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+    
+    .stat-label {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+    
+    /* Campaigns */
+    .campaign-featured {
+      background: var(--bg-secondary);
+      border-radius: 24px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+    
+    .campaign-featured-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    
+    .campaign-image {
+      position: relative;
+      min-height: 300px;
+    }
+    
+    .campaign-image img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .campaign-content {
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background: rgba(212, 162, 79, 0.15);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: 20px;
+      width: fit-content;
+      margin-bottom: 1rem;
+    }
+    
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(244, 246, 255, 0.1);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 1rem 0;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+      border-radius: 4px;
+    }
+    
+    /* Footer */
+    .footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 4rem 2rem 2rem;
+    }
+    
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    
+    .footer p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+    
+    .footer h4 {
+      color: white;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .footer-links {
+      list-style: none;
+    }
+    
+    .footer-links li {
+      margin-bottom: 0.5rem;
+    }
+    
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    
+    .footer-links a:hover { color: var(--accent); }
+    
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+    
+    /* Mobile Menu */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+    
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: block; }
+      .hero-card { grid-template-columns: 1fr; }
+      .hero-images { display: none; }
+      .split-card { grid-template-columns: 1fr; }
+      .split-image { min-height: 250px; }
+      .campaign-featured-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    
+    @media (max-width: 640px) {
+      .hero-content { padding: 2rem; }
+      .split-content { padding: 2rem; }
+      .campaign-content { padding: 2rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+      .hero-buttons { flex-direction: column; }
+      .hero-buttons .btn { width: 100%; justify-content: center; }
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .animate-fade-in {
+      animation: fadeIn 0.6s ease-out forwards;
+    }
+    
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-container">
+      <a href="/" class="logo">
+        <div class="logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </div>
+        <span class="logo-text">Admirable Souls</span>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#campaigns">Programs</a></li>
+        <li><a href="#volunteer">Volunteer</a></li>
+        <li><a href="#stories">Stories</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      
+      <div class="nav-cta">
+        <a href="/donor/login.html" class="btn btn-secondary" style="display: none;" id="nav-signin">Sign In</a>
+        <a href="/donate.html" class="btn btn-primary">Donate Now</a>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-card animate-fade-in">
+        <div class="hero-images">
+          <div class="hero-image">
+            <img src="/images/hero-study.jpg" alt="Children studying">
+          </div>
+          <div class="hero-image">
+            <img src="/images/hero-reading.jpg" alt="Child reading">
+          </div>
+        </div>
+        <div class="hero-content">
+          <span class="micro-label">Admirable Souls</span>
+          <h1>Every child deserves a <span>future.</span></h1>
+          <p>We provide shelter, education, and care for children in crisis—until they can stand on their own.</p>
+          <div class="hero-buttons">
+            <a href="/donate.html" class="btn btn-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              Donate Now
+            </a>
+            <a href="/donor/register.html" class="btn btn-secondary">Become a Sponsor</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What We Do -->
+  <section class="section">
+    <div class="section-container">
+      <div class="section-header animate-fade-in">
+        <span class="micro-label">Our Services</span>
+        <h2>What we do</h2>
+        <p>We meet children where they are—then build pathways to safety, learning, and belonging.</p>
+      </div>
+      
+      <div class="card-grid">
+        <div class="card animate-fade-in delay-1">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+          </div>
+          <h3>Safe Shelter</h3>
+          <p>A warm bed, clean clothes, and a home free from danger.</p>
+        </div>
+        
+        <div class="card animate-fade-in delay-2">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </div>
+          <h3>Education Support</h3>
+          <p>School supplies, tutoring, and mentorship to keep kids learning.</p>
+        </div>
+        
+        <div class="card animate-fade-in delay-3">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <h3>Family Reunification</h3>
+          <p>Counseling and legal help to reunite families when it's safe.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Goals -->
+  <section class="split-section" id="about">
+    <div class="split-card animate-fade-in">
+      <div class="split-image">
+        <img src="/images/goals-children.jpg" alt="Children playing">
+      </div>
+      <div class="split-content">
+        <div class="gold-square"></div>
+        <h2>Our goals</h2>
+        <p>We focus on what changes a child's trajectory—safety, health, education, and a path to independence.</p>
+        <ul class="check-list">
+          <li>Prevent child abandonment through early support</li>
+          <li>Provide stable housing and healthcare access</li>
+          <li>Prepare teens for jobs and independent living</li>
+        </ul>
+        <a href="#" class="btn btn-secondary">Read our strategy →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Help a Child -->
+  <section class="split-section">
+    <div class="split-card animate-fade-in">
+      <div class="split-content">
+        <div class="gold-square"></div>
+        <h2>Help a child</h2>
+        <p>Sponsorship gives a child stability, school supplies, and someone to believe in them.</p>
+        <div class="hero-buttons">
+          <a href="/donate.html" class="btn btn-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            Sponsor $40/month
+          </a>
+          <a href="/donate.html" class="btn btn-secondary">Give a one-time gift</a>
+        </div>
+      </div>
+      <div class="split-image">
+        <img src="/images/help-child.jpg" alt="Child with school supplies">
+      </div>
+    </div>
+  </section>
+
+  <!-- About Stats -->
+  <section class="section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="micro-label">Who We Are</span>
+        <h2>About us</h2>
+        <p>Admirable Souls started with a simple belief: no child should sleep on the street. Today, we run shelters, learning centers, and family support programs in four regions.</p>
+      </div>
+      
+      <div class="stats-grid">
+        <div class="card text-center">
+          <div class="stat-number">12,400+</div>
+          <div class="stat-label">Children Supported</div>
+        </div>
+        <div class="card text-center">
+          <div class="stat-number">86%</div>
+          <div class="stat-label">School Retention</div>
+        </div>
+        <div class="card text-center">
+          <div class="stat-number">320+</div>
+          <div class="stat-label">Trained Volunteers</div>
+        </div>
+        <div class="card text-center">
+          <div class="stat-number">4</div>
+          <div class="stat-label">Regions</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Campaigns -->
+  <section class="section" id="campaigns">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="micro-label">Our Initiatives</span>
+        <h2>Our campaigns</h2>
+        <p>From winter relief to back-to-school drives, we run targeted efforts that meet kids where they are.</p>
+      </div>
+      
+      <!-- Featured Campaign -->
+      <div class="campaign-featured">
+        <div class="campaign-featured-grid">
+          <div class="campaign-image">
+            <img src="/images/campaign-winter.jpg" alt="Winter Warmth Drive">
+          </div>
+          <div class="campaign-content">
+            <span class="badge">Featured</span>
+            <h3>Winter Warmth Drive</h3>
+            <p>Coats, hot meals, and safe beds for children facing cold nights.</p>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 65%;"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 1.5rem;">
+              <span style="color: var(--text-secondary);">$32,450 raised</span>
+              <span style="color: var(--accent);">$50,000 goal</span>
+            </div>
+            <a href="/donate.html" class="btn btn-primary">Support this campaign</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Other Campaigns -->
+      <div class="card-grid">
+        <div class="card">
+          <div class="campaign-image" style="height: 200px; margin: -2rem -2rem 1.5rem; border-radius: 18px 18px 0 0;">
+            <img src="/images/campaign-school.jpg" alt="Back-to-School Kits" style="border-radius: 0;">
+          </div>
+          <h3>Back-to-School Kits</h3>
+          <p style="margin-bottom: 1rem;">Backpacks, books, and uniforms for a fresh start.</p>
+          <a href="/donate.html" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Learn more →</a>
+        </div>
+        
+        <div class="card">
+          <div class="campaign-image" style="height: 200px; margin: -2rem -2rem 1.5rem; border-radius: 18px 18px 0 0;">
+            <img src="/images/campaign-mental.jpg" alt="Mental Health Circles" style="border-radius: 0;">
+          </div>
+          <h3>Mental Health Circles</h3>
+          <p style="margin-bottom: 1rem;">Group counseling and one-on-one support.</p>
+          <a href="/donate.html" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Learn more →</a>
+        </div>
+        
+        <div class="card">
+          <div class="campaign-image" style="height: 200px; margin: -2rem -2rem 1.5rem; border-radius: 18px 18px 0 0;">
+            <img src="/images/campaign-job.jpg" alt="Youth Job Prep" style="border-radius: 0;">
+          </div>
+          <h3>Youth Job Prep</h3>
+          <p style="margin-bottom: 1rem;">Resume help, interviews, and first-job placement.</p>
+          <a href="/donate.html" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Learn more →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Volunteer -->
+  <section class="split-section" id="volunteer">
+    <div class="split-card animate-fade-in">
+      <div class="split-content">
+        <div class="gold-square"></div>
+        <h2>Become a volunteer</h2>
+        <p>Give your time. Mentor a child. Help at a shelter. Even a few hours a week can change a life.</p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            Apply to volunteer
+          </a>
+          <a href="#stories" class="btn btn-secondary">See volunteer stories</a>
+        </div>
+      </div>
+      <div class="split-image">
+        <img src="/images/volunteer.jpg" alt="Volunteer mentoring child">
+      </div>
+    </div>
+  </section>
+
+  <!-- Success Story -->
+  <section class="split-section" id="stories">
+    <div class="split-card animate-fade-in">
+      <div class="split-image">
+        <img src="/images/success-story.jpg" alt="Success story">
+      </div>
+      <div class="split-content">
+        <div class="gold-square"></div>
+        <h2>Success stories</h2>
+        <blockquote style="font-size: 1.25rem; font-style: italic; color: var(--text-primary); margin-bottom: 1rem;">
+          "I didn't think I'd finish school. Now I'm in college—and helping other kids believe they can too."
+        </blockquote>
+        <p style="margin-bottom: 2rem;">— Amina, 19, program graduate</p>
+        <a href="#" class="btn btn-secondary">Read more stories →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="micro-label">Get in Touch</span>
+        <h2>Contact us</h2>
+        <p>Have a question or want to visit? Reach out.</p>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+        <form style="display: flex; flex-direction: column; gap: 1rem;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <input type="text" placeholder="Name" style="padding: 1rem; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 10px; color: white;">
+            <input type="email" placeholder="Email" style="padding: 1rem; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 10px; color: white;">
+          </div>
+          <textarea placeholder="Message" rows="4" style="padding: 1rem; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 10px; color: white; resize: vertical;"></textarea>
+          <button type="submit" class="btn btn-primary" style="width: fit-content;">Send message</button>
+        </form>
+        
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <div class="card">
+            <h4 style="color: white; margin-bottom: 0.5rem;">Headquarters</h4>
+            <p style="color: var(--text-secondary);">123 Hope Street, Nairobi, Kenya</p>
+          </div>
+          <div class="card">
+            <h4 style="color: white; margin-bottom: 0.5rem;">Email</h4>
+            <p style="color: var(--text-secondary);">info@admirablesouls.site</p>
+          </div>
+          <div class="card">
+            <h4 style="color: white; margin-bottom: 0.5rem;">Phone</h4>
+            <p style="color: var(--text-secondary);">+1 (555) 000-0000</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <div class="logo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </div>
+          <span class="logo-text">Admirable Souls</span>
+        </div>
+        <p>Every child deserves a future. We provide shelter, education, and care for children in crisis.</p>
+      </div>
+      
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#campaigns">Campaigns</a></li>
+          <li><a href="#volunteer">Volunteer</a></li>
+          <li><a href="/donate.html">Donate</a></li>
+        </ul>
+      </div>
+      
+      <div>
+        <h4>Account</h4>
+        <ul class="footer-links">
+          <li><a href="/donor/login.html">Donor Login</a></li>
+          <li><a href="/donor/register.html">Create Account</a></li>
+          <li><a href="/admin/login.html">Admin Portal</a></li>
+        </ul>
+      </div>
+      
+      <div>
+        <h4>Legal</h4>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>© 2026 Admirable Souls. All rights reserved.</p>
+      <p>A registered 501(c)(3) nonprofit organization.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+      const navLinks = document.querySelector('.nav-links');
+      navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+    }
+    
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+    
+    // Intersection Observer for animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+    
+    document.querySelectorAll('.animate-fade-in').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

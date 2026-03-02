@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate - Admirable Souls</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0B0F1C;
+      --bg-secondary: #141B2C;
+      --accent: #D4A24F;
+      --accent-hover: #E5B35F;
+      --text-primary: #F4F6FF;
+      --text-secondary: #A7B1C8;
+      --border: rgba(244, 246, 255, 0.08);
+      --success: #22c55e;
+      --warning: #eab308;
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    
+    h1, h2, h3 { font-family: 'Sora', sans-serif; font-weight: 700; }
+    
+    /* Header */
+    .header {
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+    }
+    
+    .header-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    
+    .back-btn:hover { color: white; }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+    
+    .logo-icon {
+      width: 40px; height: 40px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .logo-text {
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      color: white;
+      font-size: 1.1rem;
+    }
+    
+    /* Progress */
+    .progress {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+    
+    .progress-steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    
+    .step {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.875rem;
+      font-weight: 600;
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+    }
+    
+    .step.active {
+      background: var(--accent);
+      color: var(--bg-primary);
+    }
+    
+    .step.completed {
+      background: var(--success);
+      color: white;
+    }
+    
+    .step-line {
+      width: 40px;
+      height: 2px;
+      background: var(--bg-secondary);
+    }
+    
+    .step-line.completed {
+      background: var(--accent);
+    }
+    
+    /* Main */
+    .main {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+    
+    .step-content {
+      display: none;
+    }
+    
+    .step-content.active {
+      display: block;
+      animation: fadeIn 0.3s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    h1 {
+      font-size: 1.75rem;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+    
+    .subtitle {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+    
+    /* Amount Grid */
+    .amount-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    
+    @media (max-width: 480px) {
+      .amount-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    
+    .amount-btn {
+      padding: 1rem;
+      background: rgba(244, 246, 255, 0.05);
+      border: 2px solid transparent;
+      border-radius: 12px;
+      color: white;
+      font-family: 'Sora', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    
+    .amount-btn:hover {
+      border-color: var(--accent);
+    }
+    
+    .amount-btn.selected {
+      background: rgba(212, 162, 79, 0.1);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    
+    .custom-amount {
+      padding: 1rem;
+      background: rgba(244, 246, 255, 0.05);
+      border: 2px solid transparent;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+    }
+    
+    .custom-amount.selected {
+      background: rgba(212, 162, 79, 0.1);
+      border-color: var(--accent);
+    }
+    
+    .custom-amount input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: white;
+      font-family: 'Sora', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+    
+    .custom-amount input::placeholder {
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+    
+    /* Checkbox */
+    .checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1rem;
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      cursor: pointer;
+      margin-bottom: 1.5rem;
+    }
+    
+    .checkbox-label input {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+    }
+    
+    .checkbox-label div {
+      flex: 1;
+    }
+    
+    .checkbox-label p {
+      color: white;
+      font-weight: 500;
+    }
+    
+    .checkbox-label span {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+    
+    /* Info Box */
+    .info-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1rem;
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+    }
+    
+    .info-box svg {
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    
+    .info-box p {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+    
+    /* Purpose Grid */
+    .purpose-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .purpose-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+    }
+    
+    .purpose-btn:hover {
+      border-color: var(--accent);
+    }
+    
+    .purpose-btn.selected {
+      border-color: var(--accent);
+      background: rgba(212, 162, 79, 0.05);
+    }
+    
+    .purpose-btn h4 {
+      color: white;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .purpose-btn p {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+    
+    .purpose-btn .check {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .purpose-btn.selected .check {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    
+    .purpose-btn.selected .check::after {
+      content: '✓';
+      color: var(--bg-primary);
+      font-weight: bold;
+      font-size: 0.75rem;
+    }
+    
+    /* Input */
+    .input-group {
+      margin-bottom: 1rem;
+    }
+    
+    .input-group label {
+      display: block;
+      color: white;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+    
+    .input-group input,
+    .input-group textarea {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      background: rgba(244, 246, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: white;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    
+    .input-group input:focus,
+    .input-group textarea:focus {
+      border-color: var(--accent);
+    }
+    
+    .input-group input::placeholder,
+    .input-group textarea::placeholder {
+      color: var(--text-secondary);
+    }
+    
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    
+    @media (max-width: 480px) {
+      .input-row { grid-template-columns: 1fr; }
+    }
+    
+    /* Summary */
+    .summary {
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .summary-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .summary-header h3 {
+      color: white;
+      font-size: 1.1rem;
+    }
+    
+    .summary-header .amount {
+      color: var(--accent);
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+    
+    .summary-row span:first-child {
+      color: var(--text-secondary);
+    }
+    
+    .summary-row span:last-child {
+      color: white;
+    }
+    
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.875rem 1.5rem;
+      font-family: 'Sora', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      text-decoration: none;
+      width: 100%;
+    }
+    
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg-primary);
+    }
+    
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+    
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 1px solid var(--border);
+    }
+    
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    
+    .btn-row {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .btn-row .btn {
+      flex: 1;
+    }
+    
+    /* Payment Methods */
+    .payment-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .payment-method {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .payment-method:hover {
+      border-color: var(--accent);
+    }
+    
+    .payment-method.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(212, 162, 79, 0.2);
+    }
+    
+    .payment-method .icon {
+      width: 48px;
+      height: 48px;
+      background: var(--bg-primary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+    
+    .payment-method.selected .icon {
+      background: var(--accent);
+      color: var(--bg-primary);
+    }
+    
+    .payment-method .info {
+      flex: 1;
+    }
+    
+    .payment-method h4 {
+      color: white;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .payment-method p {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+    
+    .payment-method .radio {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .payment-method.selected .radio {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+    
+    .payment-method.selected .radio::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--bg-primary);
+      border-radius: 50%;
+    }
+    
+    /* Payment Details */
+    .payment-details {
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .payment-details h4 {
+      color: white;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .detail-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 0.75rem;
+      background: var(--bg-primary);
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+    }
+    
+    @media (min-width: 640px) {
+      .detail-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    
+    .detail-row p:first-child {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+    
+    .detail-row p:last-child {
+      color: white;
+      font-family: monospace;
+      font-size: 0.9rem;
+      word-break: break-all;
+    }
+    
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: rgba(212, 162, 79, 0.1);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      color: var(--accent);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .copy-btn:hover {
+      background: var(--accent);
+      color: var(--bg-primary);
+    }
+    
+    .copy-btn.copied {
+      background: var(--success);
+      border-color: var(--success);
+      color: white;
+    }
+    
+    /* QR Code */
+    .qr-code {
+      width: 160px;
+      height: 160px;
+      background: white;
+      border-radius: 12px;
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .qr-placeholder {
+      width: 140px;
+      height: 140px;
+      background: repeating-linear-gradient(
+        0deg,
+        #000,
+        #000 4px,
+        #fff 4px,
+        #fff 8px
+      );
+    }
+    
+    /* Alert */
+    .alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+    
+    .alert-warning {
+      background: rgba(234, 179, 8, 0.1);
+      border: 1px solid rgba(234, 179, 8, 0.3);
+    }
+    
+    .alert-warning svg {
+      color: var(--warning);
+    }
+    
+    .alert p {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+    
+    .alert p strong {
+      color: white;
+    }
+    
+    /* Success Page */
+    .success-page {
+      text-align: center;
+      padding: 4rem 1.5rem;
+    }
+    
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      background: rgba(34, 197, 94, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+    
+    .success-icon svg {
+      width: 40px;
+      height: 40px;
+      color: var(--success);
+    }
+    
+    .success-page h1 {
+      margin-bottom: 1rem;
+    }
+    
+    .success-page p {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .success-page .btn {
+      max-width: 300px;
+      margin: 0 auto 1rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-container">
+      <a href="/" class="back-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Back
+      </a>
+      <a href="/" class="logo">
+        <div class="logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </div>
+        <span class="logo-text" style="display: none;">Admirable Souls</span>
+      </a>
+      <div style="width: 60px;"></div>
+    </div>
+  </header>
+
+  <!-- Progress -->
+  <div class="progress">
+    <div class="progress-steps">
+      <div class="step active" id="step1-indicator">1</div>
+      <div class="step-line" id="line1"></div>
+      <div class="step" id="step2-indicator">2</div>
+      <div class="step-line" id="line2"></div>
+      <div class="step" id="step3-indicator">3</div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Step 1: Amount -->
+    <div class="step-content active" id="step1">
+      <h1>Choose an amount</h1>
+      <p class="subtitle">Select a preset amount or enter your own.</p>
+      
+      <div class="amount-grid">
+        <button class="amount-btn" data-amount="25">$25</button>
+        <button class="amount-btn selected" data-amount="50">$50</button>
+        <button class="amount-btn" data-amount="100">$100</button>
+        <button class="amount-btn" data-amount="250">$250</button>
+        <button class="amount-btn" data-amount="500">$500</button>
+        <button class="amount-btn" data-amount="1000">$1,000</button>
+      </div>
+      
+      <div class="custom-amount" id="customAmountContainer">
+        <input type="text" id="customAmount" placeholder="Custom amount" inputmode="numeric">
+      </div>
+      
+      <label class="checkbox-label">
+        <input type="checkbox" id="monthly">
+        <div>
+          <p>Make this a monthly donation</p>
+          <span>Provide sustained support for children in need</span>
+        </div>
+      </label>
+      
+      <div class="info-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <p>Your $50 donation can provide 5 meals, 2 school supply kits, or 1 night of safe shelter.</p>
+      </div>
+      
+      <button class="btn btn-primary" onclick="goToStep(2)">
+        Continue
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Step 2: Purpose -->
+    <div class="step-content" id="step2">
+      <h1>Where should it go?</h1>
+      <p class="subtitle">Choose how you would like your donation to be used.</p>
+      
+      <div class="purpose-grid">
+        <button class="purpose-btn selected" data-purpose="general">
+          <div>
+            <h4>General Support</h4>
+            <p>Where needed most</p>
+          </div>
+          <div class="check"></div>
+        </button>
+        <button class="purpose-btn" data-purpose="education">
+          <div>
+            <h4>Education</h4>
+            <p>School supplies & tutoring</p>
+          </div>
+          <div class="check"></div>
+        </button>
+        <button class="purpose-btn" data-purpose="shelter">
+          <div>
+            <h4>Safe Shelter</h4>
+            <p>Housing & care</p>
+          </div>
+          <div class="check"></div>
+        </button>
+        <button class="purpose-btn" data-purpose="food">
+          <div>
+            <h4>Food & Nutrition</h4>
+            <p>Meals & groceries</p>
+          </div>
+          <div class="check"></div>
+        </button>
+        <button class="purpose-btn" data-purpose="medical">
+          <div>
+            <h4>Medical Care</h4>
+            <p>Health & wellness</p>
+          </div>
+          <div class="check"></div>
+        </button>
+        <button class="purpose-btn" data-purpose="emergency">
+          <div>
+            <h4>Emergency Relief</h4>
+            <p>Urgent needs</p>
+          </div>
+          <div class="check"></div>
+        </button>
+      </div>
+      
+      <div class="input-group">
+        <label>Leave a message (optional)</label>
+        <textarea id="message" rows="3" placeholder="Share why you're donating..."></textarea>
+      </div>
+      
+      <label class="checkbox-label">
+        <input type="checkbox" id="anonymous">
+        <div>
+          <p>Make this donation anonymous</p>
+          <span>Your name won't be displayed publicly</span>
+        </div>
+      </label>
+      
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goToStep(1)">Back</button>
+        <button class="btn btn-primary" onclick="goToStep(3)">Continue</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Details -->
+    <div class="step-content" id="step3">
+      <h1>Your details</h1>
+      <p class="subtitle">Add your information for a receipt, or skip to donate anonymously.</p>
+      
+      <div class="input-row">
+        <div class="input-group">
+          <label>First name</label>
+          <input type="text" id="firstName" placeholder="John">
+        </div>
+        <div class="input-group">
+          <label>Last name</label>
+          <input type="text" id="lastName" placeholder="Doe">
+        </div>
+      </div>
+      
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="john@example.com">
+      </div>
+      
+      <div class="input-group">
+        <label>Phone (optional)</label>
+        <input type="tel" id="phone" placeholder="+1 (555) 000-0000">
+      </div>
+      
+      <div class="summary">
+        <div class="summary-header">
+          <h3>Donation Summary</h3>
+          <span class="amount" id="summaryAmount">$50</span>
+        </div>
+        <div class="summary-row">
+          <span>Frequency</span>
+          <span id="summaryFrequency">One-time</span>
+        </div>
+        <div class="summary-row">
+          <span>Purpose</span>
+          <span id="summaryPurpose">General Support</span>
+        </div>
+        <div class="summary-row">
+          <span>Donor</span>
+          <span id="summaryDonor">Anonymous</span>
+        </div>
+      </div>
+      
+      <div class="info-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <p>You can complete your donation without creating an account. Your information is secure and will only be used to send you a receipt.</p>
+      </div>
+      
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goToStep(2)">Back</button>
+        <button class="btn btn-primary" onclick="goToPayment()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          Proceed to Payment
+        </button>
+      </div>
+    </div>
+
+    <!-- Payment Step -->
+    <div class="step-content" id="payment-step">
+      <h1>Select Payment Method</h1>
+      <p class="subtitle">Choose how you would like to complete your donation.</p>
+      
+      <div class="summary" style="margin-bottom: 1.5rem;">
+        <div class="summary-header">
+          <h3>Donation Summary</h3>
+          <span class="amount" id="paymentAmount">$50</span>
+        </div>
+        <div class="summary-row">
+          <span>Frequency</span>
+          <span id="paymentFrequency">One-time</span>
+        </div>
+        <div class="summary-row">
+          <span>Purpose</span>
+          <span id="paymentPurpose">General Support</span>
+        </div>
+      </div>
+      
+      <div class="payment-methods" id="paymentMethods">
+        <!-- Payment methods will be loaded from localStorage -->
+      </div>
+      
+      <div id="paymentDetails" style="display: none;">
+        <!-- Payment details will be shown here -->
+      </div>
+      
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goToStep(3)">Back</button>
+      </div>
+    </div>
+
+    <!-- Success Step -->
+    <div class="step-content" id="success-step">
+      <div class="success-page">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </div>
+        <h1>Thank You!</h1>
+        <p>Your donation has been recorded. Please complete the payment using the details provided. You will receive a confirmation email once the payment is verified.</p>
+        <a href="/" class="btn btn-primary">Return to Home</a>
+        <button class="btn btn-secondary" onclick="location.reload()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          Make Another Donation
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // State
+    let currentStep = 1;
+    let donationData = {
+      amount: 50,
+      currency: 'USD',
+      purpose: 'general',
+      purposeLabel: 'General Support',
+      message: '',
+      isAnonymous: false,
+      isMonthly: false,
+      firstName: '',
+      lastName: '',
+      email: '',
+      phone: ''
+    };
+    
+    // Default payment methods
+    const defaultPaymentMethods = [
+      {
+        id: 1,
+        type: 'bank_transfer',
+        name: 'Bank Transfer (USD)',
+        icon: '🏦',
+        description: 'Direct bank transfer',
+        isActive: true,
+        details: {
+          bankName: 'Chase Bank',
+          accountName: 'Admirable Souls Foundation',
+          accountNumber: '000123456789',
+          routingNumber: '021000021',
+          swiftCode: 'CHASUS33',
+          country: 'United States'
+        }
+      },
+      {
+        id: 2,
+        type: 'paypal',
+        name: 'PayPal',
+        icon: '💳',
+        description: 'Fast and secure payment',
+        isActive: true,
+        details: {
+          email: 'donations@admirablesouls.site'
+        }
+      },
+      {
+        id: 3,
+        type: 'crypto_btc',
+        name: 'Bitcoin (BTC)',
+        icon: '₿',
+        description: 'Cryptocurrency payment',
+        isActive: true,
+        details: {
+          address: 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh',
+          network: 'Bitcoin'
+        }
+      },
+      {
+        id: 4,
+        type: 'crypto_eth',
+        name: 'Ethereum (ETH)',
+        icon: 'Ξ',
+        description: 'Cryptocurrency payment',
+        isActive: true,
+        details: {
+          address: '0x71C7656EC7ab88b098defB751B7401B5f6d8976F',
+          network: 'Ethereum'
+        }
+      },
+      {
+        id: 5,
+        type: 'crypto_usdt',
+        name: 'USDT (TRC20)',
+        icon: '💎',
+        description: 'Stablecoin payment',
+        isActive: true,
+        details: {
+          address: 'TJp3f5G7H8K9L0M1N2O3P4Q5R6S7T8U9V0W1X2Y3Z4',
+          network: 'TRC20'
+        }
+      },
+      {
+        id: 6,
+        type: 'crypto_usdc',
+        name: 'USDC (ERC20)',
+        icon: '💵',
+        description: 'Stablecoin payment',
+        isActive: true,
+        details: {
+          address: '0xA1B2C3D4E5F6789012345678901234567890ABCD',
+          network: 'ERC20'
+        }
+      }
+    ];
+    
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+      setupAmountButtons();
+      setupPurposeButtons();
+      setupCustomAmount();
+      setupPaymentMethods();
+      updateSummary();
+    });
+    
+    // Amount buttons
+    function setupAmountButtons() {
+      document.querySelectorAll('.amount-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+          this.classList.add('selected');
+          donationData.amount = parseInt(this.dataset.amount);
+          document.getElementById('customAmountContainer').classList.remove('selected');
+          document.getElementById('customAmount').value = '';
+          updateImpactText();
+          updateSummary();
+        });
+      });
+    }
+    
+    // Custom amount
+    function setupCustomAmount() {
+      const container = document.getElementById('customAmountContainer');
+      const input = document.getElementById('customAmount');
+      
+      container.addEventListener('click', function() {
+        document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+        this.classList.add('selected');
+        input.focus();
+      });
+      
+      input.addEventListener('input', function() {
+        const value = this.value.replace(/[^0-9]/g, '');
+        this.value = value;
+        if (value) {
+          donationData.amount = parseInt(value);
+          updateImpactText();
+          updateSummary();
+        }
+      });
+    }
+    
+    // Impact text
+    function updateImpactText() {
+      const meals = Math.floor(donationData.amount / 10);
+      const kits = Math.floor(donationData.amount / 25);
+      const nights = Math.floor(donationData.amount / 50);
+      const infoBox = document.querySelector('#step1 .info-box p');
+      infoBox.textContent = `Your $${donationData.amount} donation can provide ${meals} meals, ${kits} school supply kits, or ${nights} nights of safe shelter.`;
+    }
+    
+    // Purpose buttons
+    function setupPurposeButtons() {
+      document.querySelectorAll('.purpose-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.purpose-btn').forEach(b => b.classList.remove('selected'));
+          this.classList.add('selected');
+          donationData.purpose = this.dataset.purpose;
+          donationData.purposeLabel = this.querySelector('h4').textContent;
+          updateSummary();
+        });
+      });
+    }
+    
+    // Update summary
+    function updateSummary() {
+      document.getElementById('summaryAmount').textContent = `$${donationData.amount}`;
+      document.getElementById('summaryFrequency').textContent = donationData.isMonthly ? 'Monthly' : 'One-time';
+      document.getElementById('summaryPurpose').textContent = donationData.purposeLabel;
+      
+      const firstName = document.getElementById('firstName').value;
+      const lastName = document.getElementById('lastName').value;
+      const anonymous = document.getElementById('anonymous').checked;
+      
+      if (anonymous || (!firstName && !lastName)) {
+        document.getElementById('summaryDonor').textContent = 'Anonymous';
+      } else {
+        document.getElementById('summaryDonor').textContent = `${firstName} ${lastName}`.trim() || 'Anonymous';
+      }
+      
+      // Update payment summary
+      document.getElementById('paymentAmount').textContent = `$${donationData.amount}`;
+      document.getElementById('paymentFrequency').textContent = donationData.isMonthly ? 'Monthly' : 'One-time';
+      document.getElementById('paymentPurpose').textContent = donationData.purposeLabel;
+    }
+    
+    // Input listeners
+    document.getElementById('firstName').addEventListener('input', updateSummary);
+    document.getElementById('lastName').addEventListener('input', updateSummary);
+    document.getElementById('anonymous').addEventListener('change', updateSummary);
+    document.getElementById('monthly').addEventListener('change', function() {
+      donationData.isMonthly = this.checked;
+      updateSummary();
+    });
+    document.getElementById('message').addEventListener('input', function() {
+      donationData.message = this.value;
+    });
+    
+    // Navigation
+    function goToStep(step) {
+      // Validate
+      if (step === 2 && donationData.amount < 5) {
+        alert('Minimum donation amount is $5');
+        return;
+      }
+      
+      // Save data
+      if (step === 3) {
+        donationData.firstName = document.getElementById('firstName').value;
+        donationData.lastName = document.getElementById('lastName').value;
+        donationData.email = document.getElementById('email').value;
+        donationData.phone = document.getElementById('phone').value;
+        donationData.isAnonymous = document.getElementById('anonymous').checked;
+      }
+      
+      // Hide all steps
+      document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+      
+      // Show target step
+      document.getElementById(`step${step}`).classList.add('active');
+      
+      // Update indicators
+      updateStepIndicators(step);
+      
+      currentStep = step;
+    }
+    
+    function updateStepIndicators(step) {
+      // Reset all
+      document.querySelectorAll('.step').forEach((el, i) => {
+        el.classList.remove('active', 'completed');
+        if (i + 1 < step) el.classList.add('completed');
+        if (i + 1 === step) el.classList.add('active');
+      });
+      
+      document.querySelectorAll('.step-line').forEach((el, i) => {
+        el.classList.remove('completed');
+        if (i + 1 < step) el.classList.add('completed');
+      });
+    }
+    
+    // Payment Methods
+    function setupPaymentMethods() {
+      // Load from localStorage or use defaults
+      let methods = JSON.parse(localStorage.getItem('paymentMethods') || 'null');
+      if (!methods) {
+        methods = defaultPaymentMethods;
+        localStorage.setItem('paymentMethods', JSON.stringify(methods));
+      }
+      
+      const container = document.getElementById('paymentMethods');
+      const activeMethods = methods.filter(m => m.isActive);
+      
+      if (activeMethods.length === 0) {
+        container.innerHTML = '<div class="info-box"><p>No payment methods available at the moment.</p></div>';
+        return;
+      }
+      
+      container.innerHTML = activeMethods.map(method => `
+        <div class="payment-method" data-method="${method.id}" onclick="selectPaymentMethod(${method.id})">
+          <div class="icon">${method.icon}</div>
+          <div class="info">
+            <h4>${method.name}</h4>
+            <p>${method.description}</p>
+          </div>
+          <div class="radio"></div>
+        </div>
+      `).join('');
+    }
+    
+    let selectedMethodId = null;
+    
+    function selectPaymentMethod(id) {
+      selectedMethodId = id;
+      document.querySelectorAll('.payment-method').forEach(el => el.classList.remove('selected'));
+      document.querySelector(`[data-method="${id}"]`).classList.add('selected');
+      
+      showPaymentDetails(id);
+    }
+    
+    function showPaymentDetails(id) {
+      const methods = JSON.parse(localStorage.getItem('paymentMethods') || '[]');
+      const method = methods.find(m => m.id === id);
+      if (!method) return;
+      
+      const detailsContainer = document.getElementById('paymentDetails');
+      detailsContainer.style.display = 'block';
+      
+      let detailsHTML = '<div class="payment-details">';
+      detailsHTML += `<h4>${method.icon} ${method.name}</h4>`;
+      
+      if (method.type === 'bank_transfer') {
+        detailsHTML += `
+          <div class="detail-row">
+            <p>Bank Name</p>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <p>${method.details.bankName}</p>
+              <button class="copy-btn" onclick="copyToClipboard('${method.details.bankName}', this)">Copy</button>
+            </div>
+          </div>
+          <div class="detail-row">
+            <p>Account Name</p>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <p>${method.details.accountName}</p>
+              <button class="copy-btn" onclick="copyToClipboard('${method.details.accountName}', this)">Copy</button>
+            </div>
+          </div>
+          <div class="detail-row">
+            <p>Account Number</p>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <p>${method.details.accountNumber}</p>
+              <button class="copy-btn" onclick="copyToClipboard('${method.details.accountNumber}', this)">Copy</button>
+            </div>
+          </div>
+          <div class="detail-row">
+            <p>Routing Number</p>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <p>${method.details.routingNumber}</p>
+              <button class="copy-btn" onclick="copyToClipboard('${method.details.routingNumber}', this)">Copy</button>
+            </div>
+          </div>
+          ${method.details.swiftCode ? `
+          <div class="detail-row">
+            <p>SWIFT Code</p>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <p>${method.details.swiftCode}</p>
+              <button class="copy-btn" onclick="copyToClipboard('${method.details.swiftCode}', this)">Copy</button>
+            </div>
+          </div>
+          ` : ''}
+        `;
+      } else if (method.type === 'paypal') {
+        detailsHTML += `
+          <div class="detail-row">
+            <p>PayPal Email</p>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <p>${method.details.email}</p>
+              <button class="copy-btn" onclick="copyToClipboard('${method.details.email}', this)">Copy</button>
+            </div>
+          </div>
+          <a href="https://paypal.me/${method.details.email.split('@')[0]}" target="_blank" class="btn btn-primary" style="margin-top: 1rem;">
+            Open PayPal
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+        `;
+      } else if (method.type.startsWith('crypto_')) {
+        detailsHTML += `
+          <div class="qr-code">
+            <div class="qr-placeholder"></div>
+          </div>
+          <div class="detail-row">
+            <p>Wallet Address</p>
+            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+              <p style="word-break: break-all;">${method.details.address}</p>
+              <button class="copy-btn" onclick="copyToClipboard('${method.details.address}', this)">Copy</button>
+            </div>
+          </div>
+          <div class="detail-row">
+            <p>Network</p>
+            <p>${method.details.network}</p>
+          </div>
+          <div class="alert alert-warning">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <p><strong>Warning:</strong> Please double-check the address before sending. Crypto transactions cannot be reversed. Send only ${method.name.split(' ')[0]} to this address.</p>
+          </div>
+        `;
+      }
+      
+      detailsHTML += `
+        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="completeDonation()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          I've Completed the Payment
+        </button>
+      `;
+      
+      detailsHTML += '</div>';
+      detailsContainer.innerHTML = detailsHTML;
+    }
+    
+    function goToPayment() {
+      // Save donation to localStorage
+      const donations = JSON.parse(localStorage.getItem('donations') || '[]');
+      const newDonation = {
+        id: Date.now(),
+        donationNumber: 'DON-' + Date.now(),
+        ...donationData,
+        status: 'pending',
+        date: new Date().toISOString()
+      };
+      donations.unshift(newDonation);
+      localStorage.setItem('donations', JSON.stringify(donations));
+      
+      // Hide all steps
+      document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+      
+      // Show payment step
+      document.getElementById('payment-step').classList.add('active');
+      
+      // Hide progress
+      document.querySelector('.progress').style.display = 'none';
+    }
+    
+    function completeDonation() {
+      // Hide all steps
+      document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+      
+      // Show success step
+      document.getElementById('success-step').classList.add('active');
+      
+      // Hide header
+      document.querySelector('.header').style.display = 'none';
+    }
+    
+    // Copy to clipboard
+    async function copyToClipboard(text, btn) {
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 2000);
+      } catch (err) {
+        alert('Failed to copy. Please select and copy manually.');
+      }
+    }
+  </script>
+</body>
+</html>

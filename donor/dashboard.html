@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donor Dashboard - Admirable Souls</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0B0F1C;
+      --bg-secondary: #141B2C;
+      --accent: #D4A24F;
+      --accent-hover: #E5B35F;
+      --text-primary: #F4F6FF;
+      --text-secondary: #A7B1C8;
+      --border: rgba(244, 246, 255, 0.08);
+      --success: #22c55e;
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    
+    h1, h2, h3 { font-family: 'Sora', sans-serif; font-weight: 700; }
+    
+    /* Header */
+    .header {
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+    }
+    
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+    
+    .logo-icon {
+      width: 40px; height: 40px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .logo-text {
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      color: white;
+    }
+    
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-family: 'Sora', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      text-decoration: none;
+    }
+    
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg-primary);
+    }
+    
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+    
+    .btn-ghost {
+      background: none;
+      color: var(--text-secondary);
+      padding: 0.5rem;
+    }
+    
+    .btn-ghost:hover {
+      color: white;
+    }
+    
+    /* Main */
+    .main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    
+    .welcome {
+      margin-bottom: 2rem;
+    }
+    
+    .welcome h1 {
+      font-size: 2rem;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+    
+    .welcome p {
+      color: var(--text-secondary);
+    }
+    
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+    }
+    
+    .stat-card .icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(212, 162, 79, 0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+    
+    .stat-card h3 {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+    
+    .stat-card p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+    
+    /* Donations */
+    .donations-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    
+    .donations-header h2 {
+      color: white;
+      font-size: 1.25rem;
+    }
+    
+    .donation-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+      background: var(--bg-primary);
+      border-radius: 12px;
+      margin-bottom: 0.5rem;
+    }
+    
+    .donation-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .donation-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--bg-secondary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .donation-icon.completed {
+      color: var(--success);
+    }
+    
+    .donation-icon.pending {
+      color: var(--accent);
+    }
+    
+    .donation-details h4 {
+      color: white;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .donation-details p {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+    
+    .donation-amount {
+      text-align: right;
+    }
+    
+    .donation-amount .amount {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    
+    .donation-amount .status {
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+    }
+    
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+    }
+    
+    .empty-state svg {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+    
+    .empty-state p {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+    
+    /* Impact */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+    
+    .impact-item .icon {
+      width: 64px;
+      height: 64px;
+      background: rgba(212, 162, 79, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      color: var(--accent);
+    }
+    
+    .impact-item h4 {
+      color: white;
+      font-size: 1.5rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .impact-item p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+    
+    /* Quick Actions */
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    
+    .action-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    
+    .action-card:hover {
+      border-color: var(--accent);
+    }
+    
+    .action-card h4 {
+      color: white;
+      margin-bottom: 0.25rem;
+    }
+    
+    .action-card p {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+    
+    .action-card svg {
+      color: var(--text-secondary);
+    }
+    
+    .action-card:hover svg {
+      color: var(--accent);
+    }
+    
+    @media (max-width: 768px) {
+      .impact-grid { grid-template-columns: 1fr; }
+      .actions-grid { grid-template-columns: 1fr; }
+      .header-container { padding: 0 1rem; }
+      .main { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-container">
+      <a href="/" class="logo">
+        <div class="logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </div>
+        <span class="logo-text">Admirable Souls</span>
+      </a>
+      <div class="header-actions">
+        <a href="/donate.html" class="btn btn-primary" style="display: none;" id="donateBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          Donate
+        </a>
+        <button class="btn btn-ghost" onclick="logout()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="welcome">
+      <h1>Welcome, <span id="donorName">Donor</span>!</h1>
+      <p>Thank you for your support. Here's your donation impact.</p>
+    </div>
+    
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="card stat-card">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+            <line x1="1" y1="10" x2="23" y2="10"></line>
+          </svg>
+        </div>
+        <h3 id="totalDonated">$0</h3>
+        <p>Total Donated</p>
+      </div>
+      <div class="card stat-card">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </div>
+        <h3 id="donationCount">0</h3>
+        <p>Donations Made</p>
+      </div>
+      <div class="card stat-card">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </div>
+        <h3 id="lastDonation">Never</h3>
+        <p>Last Donation</p>
+      </div>
+    </div>
+    
+    <!-- Donation History -->
+    <div class="card" style="margin-bottom: 2rem;">
+      <div class="donations-header">
+        <h2>Donation History</h2>
+      </div>
+      <div id="donationsList">
+        <div class="empty-state">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <p>No donations yet</p>
+          <a href="/donate.html" class="btn btn-primary">Make Your First Donation</a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Impact -->
+    <div class="card" style="margin-bottom: 2rem;">
+      <h2 style="color: white; margin-bottom: 1.5rem;">Your Impact</h2>
+      <div class="impact-grid">
+        <div class="impact-item">
+          <div class="icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </div>
+          <h4 id="mealsCount">0</h4>
+          <p>Meals Provided</p>
+        </div>
+        <div class="impact-item">
+          <div class="icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+              <line x1="1" y1="10" x2="23" y2="10"></line>
+            </svg>
+          </div>
+          <h4 id="kitsCount">0</h4>
+          <p>School Kits</p>
+        </div>
+        <div class="impact-item">
+          <div class="icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </div>
+          <h4 id="shelterCount">0</h4>
+          <p>Days of Shelter</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="actions-grid">
+      <a href="/donate.html" class="action-card">
+        <div>
+          <h4>Make a Donation</h4>
+          <p>Support children in need</p>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+      <a href="/donate.html" class="action-card">
+        <div>
+          <h4>Set Up Recurring</h4>
+          <p>Monthly sponsorship</p>
+        </div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+      </a>
+    </div>
+  </main>
+
+  <script>
+    // Check login
+    if (localStorage.getItem('donorLoggedIn') !== 'true') {
+      window.location.href = '/donor/login.html';
+    }
+    
+    // Load donor data
+    const donor = JSON.parse(localStorage.getItem('currentDonor') || '{}');
+    const donations = JSON.parse(localStorage.getItem('donations') || '[]').filter(d => 
+      d.email === donor.email || d.donorId === donor.id
+    );
+    
+    // Update UI
+    document.getElementById('donorName').textContent = donor.firstName || 'Donor';
+    
+    const totalDonated = donations.reduce((sum, d) => sum + (d.amount || 0), 0);
+    document.getElementById('totalDonated').textContent = '$' + totalDonated.toLocaleString();
+    document.getElementById('donationCount').textContent = donations.length;
+    
+    if (donations.length > 0) {
+      const lastDate = new Date(donations[0].date);
+      document.getElementById('lastDonation').textContent = lastDate.toLocaleDateString();
+    }
+    
+    // Impact
+    document.getElementById('mealsCount').textContent = Math.floor(totalDonated / 10);
+    document.getElementById('kitsCount').textContent = Math.floor(totalDonated / 25);
+    document.getElementById('shelterCount').textContent = Math.floor(totalDonated / 50);
+    
+    // Render donations
+    if (donations.length > 0) {
+      const list = document.getElementById('donationsList');
+      list.innerHTML = donations.slice(0, 5).map(d => `
+        <div class="donation-item">
+          <div class="donation-info">
+            <div class="donation-icon ${d.status || 'completed'}">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                ${d.status === 'pending' 
+                  ? '<circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>'
+                  : '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>'
+                }
+              </svg>
+            </div>
+            <div class="donation-details">
+              <h4>$${d.amount}</h4>
+              <p>${d.purposeLabel || d.purpose} • ${new Date(d.date).toLocaleDateString()}</p>
+            </div>
+          </div>
+          <div class="donation-amount">
+            <span class="status">${d.status || 'completed'}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+    
+    function logout() {
+      localStorage.removeItem('donorLoggedIn');
+      localStorage.removeItem('currentDonor');
+      window.location.href = '/';
+    }
+  </script>
+</body>
+</html>

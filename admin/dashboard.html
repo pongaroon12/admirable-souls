@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Admirable Souls</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0B0F1C;
+      --bg-secondary: #141B2C;
+      --accent: #D4A24F;
+      --accent-hover: #E5B35F;
+      --text-primary: #F4F6FF;
+      --text-secondary: #A7B1C8;
+      --border: rgba(244, 246, 255, 0.08);
+      --success: #22c55e;
+      --danger: #ef4444;
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    
+    h1, h2, h3 { font-family: 'Sora', sans-serif; font-weight: 700; }
+    
+    /* Layout */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+    
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background: var(--bg-secondary);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      height: 100vh;
+    }
+    
+    .sidebar-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .logo-text {
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      color: white;
+    }
+    
+    .logo-subtitle {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+    
+    .sidebar-nav {
+      flex: 1;
+      padding: 1rem;
+    }
+    
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.875rem 1rem;
+      border-radius: 10px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+    }
+    
+    .nav-item:hover,
+    .nav-item.active {
+      background: rgba(212, 162, 79, 0.1);
+      color: var(--accent);
+    }
+    
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+    }
+    
+    .sidebar-footer {
+      padding: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      background: var(--bg-primary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    
+    .user-name {
+      color: white;
+      font-size: 0.9rem;
+    }
+    
+    .user-email {
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+    }
+    
+    .logout-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.875rem 1rem;
+      border-radius: 10px;
+      color: var(--danger);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+    }
+    
+    .logout-btn:hover {
+      background: rgba(239, 68, 68, 0.1);
+    }
+    
+    /* Main */
+    .main {
+      flex: 1;
+      margin-left: 260px;
+      padding: 2rem;
+    }
+    
+    .main-header {
+      margin-bottom: 2rem;
+    }
+    
+    .main-header h1 {
+      font-size: 1.75rem;
+      color: white;
+    }
+    
+    /* Cards */
+    .card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+    }
+    
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .stat-card h3 {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+    
+    .stat-card p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+    
+    /* Toggle */
+    .toggle {
+      position: relative;
+      width: 48px;
+      height: 26px;
+      background: rgba(244, 246, 255, 0.1);
+      border-radius: 13px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    
+    .toggle.active {
+      background: var(--accent);
+    }
+    
+    .toggle-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+    
+    .toggle.active .toggle-thumb {
+      transform: translateX(22px);
+    }
+    
+    /* Payment Methods */
+    .payment-method {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+      background: var(--bg-primary);
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+    }
+    
+    .payment-method-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .payment-method-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--bg-secondary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    
+    .payment-method h4 {
+      color: white;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .payment-method p {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+    
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: 20px;
+      margin-left: 0.5rem;
+    }
+    
+    .badge-success {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--success);
+    }
+    
+    .badge-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--danger);
+    }
+    
+    .payment-method-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    
+    .icon-btn:hover {
+      background: rgba(244, 246, 255, 0.05);
+      color: white;
+    }
+    
+    /* Button */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-family: 'Sora', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      text-decoration: none;
+    }
+    
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg-primary);
+    }
+    
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 1px solid var(--border);
+    }
+    
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 2rem;
+    }
+    
+    .modal-overlay.active {
+      display: flex;
+    }
+    
+    .modal {
+      background: var(--bg-secondary);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .modal-header h2 {
+      color: white;
+      font-size: 1.25rem;
+    }
+    
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+    
+    .modal-body {
+      padding: 1.5rem;
+    }
+    
+    .modal-footer {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem 1.5rem 1.5rem;
+    }
+    
+    .modal-footer .btn {
+      flex: 1;
+    }
+    
+    /* Form */
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    
+    .form-group label {
+      display: block;
+      color: white;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: white;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+    
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--text-secondary);
+    }
+    
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    
+    @media (max-width: 640px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    
+    /* Mobile Header */
+    .mobile-header {
+      display: none;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem;
+    }
+    
+    @media (max-width: 640px) {
+      .mobile-header { display: block; }
+    }
+    
+    .mobile-nav {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-top: 1rem;
+    }
+    
+    .mobile-nav button {
+      white-space: nowrap;
+      padding: 0.5rem 1rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    
+    .mobile-nav button.active {
+      background: var(--accent);
+      color: var(--bg-primary);
+      border-color: var(--accent);
+    }
+    
+    /* Tab Content */
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="logo-text">Admirable Souls</div>
+            <div class="logo-subtitle">Admin Portal</div>
+          </div>
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <button class="nav-item active" onclick="showTab('overview')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          Overview
+        </button>
+        <button class="nav-item" onclick="showTab('payments')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+            <line x1="1" y1="10" x2="23" y2="10"></line>
+          </svg>
+          Payment Methods
+        </button>
+        <button class="nav-item" onclick="showTab('donors')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          Donors
+        </button>
+        <button class="nav-item" onclick="showTab('settings')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          Settings
+        </button>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar">A</div>
+          <div>
+            <div class="user-name">Administrator</div>
+            <div class="user-email">admin@admirablesouls.site</div>
+          </div>
+        </div>
+        <button class="logout-btn" onclick="logout()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Mobile Header -->
+      <div class="mobile-header">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </div>
+          <span class="logo-text">Admin</span>
+        </div>
+        <div class="mobile-nav">
+          <button class="active" onclick="showTab('overview')">Overview</button>
+          <button onclick="showTab('payments')">Payments</button>
+          <button onclick="showTab('donors')">Donors</button>
+          <button onclick="showTab('settings')">Settings</button>
+        </div>
+      </div>
+
+      <!-- Overview Tab -->
+      <div class="tab-content active" id="overview-tab">
+        <div class="main-header">
+          <h1>Dashboard Overview</h1>
+        </div>
+        
+        <div class="card-grid">
+          <div class="card stat-card">
+            <h3 id="totalDonations">0</h3>
+            <p>Total Donations</p>
+          </div>
+          <div class="card stat-card">
+            <h3 id="totalDonors">0</h3>
+            <p>Total Donors</p>
+          </div>
+          <div class="card stat-card">
+            <h3 id="totalAmount">$0</h3>
+            <p>Total Amount</p>
+          </div>
+          <div class="card stat-card">
+            <h3 id="avgDonation">$0</h3>
+            <p>Average Donation</p>
+          </div>
+        </div>
+        
+        <div class="card">
+          <h2 style="color: white; margin-bottom: 1rem;">Recent Donations</h2>
+          <div id="recentDonations">
+            <p style="color: var(--text-secondary); text-align: center; padding: 2rem;">No donations yet</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Methods Tab -->
+      <div class="tab-content" id="payments-tab">
+        <div class="main-header" style="display: flex; justify-content: space-between; align-items: center;">
+          <h1>Payment Methods</h1>
+          <button class="btn btn-primary" onclick="openModal()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Add Method
+          </button>
+        </div>
+        
+        <div id="paymentMethodsList">
+          <!-- Payment methods will be loaded here -->
+        </div>
+      </div>
+
+      <!-- Donors Tab -->
+      <div class="tab-content" id="donors-tab">
+        <div class="main-header">
+          <h1>Donors</h1>
+        </div>
+        <div class="card" style="text-align: center; padding: 3rem;">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--text-secondary); margin-bottom: 1rem;">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <p style="color: var(--text-secondary);">Donor management coming soon</p>
+        </div>
+      </div>
+
+      <!-- Settings Tab -->
+      <div class="tab-content" id="settings-tab">
+        <div class="main-header">
+          <h1>Site Settings</h1>
+        </div>
+        <div class="card">
+          <h2 style="color: white; margin-bottom: 1.5rem;">General Settings</h2>
+          <div class="form-group">
+            <label>Site Title</label>
+            <input type="text" value="Admirable Souls" id="siteTitle">
+          </div>
+          <div class="form-group">
+            <label>Contact Email</label>
+            <input type="email" value="info@admirablesouls.site" id="contactEmail">
+          </div>
+          <div class="form-group">
+            <label>Contact Phone</label>
+            <input type="tel" value="+1 (555) 000-0000" id="contactPhone">
+          </div>
+          <button class="btn btn-primary" onclick="saveSettings()" style="margin-top: 1rem;">
+            Save Settings
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Edit Payment Method</h2>
+        <button class="modal-close" onclick="closeModal()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editMethodId">
+        <div class="form-group">
+          <label>Payment Method Type</label>
+          <select id="editMethodType" onchange="updateFormFields()">
+            <option value="bank_transfer">Bank Transfer</option>
+            <option value="paypal">PayPal</option>
+            <option value="crypto_btc">Bitcoin (BTC)</option>
+            <option value="crypto_eth">Ethereum (ETH)</option>
+            <option value="crypto_usdt">USDT (TRC20)</option>
+            <option value="crypto_usdc">USDC (ERC20)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Display Name</label>
+          <input type="text" id="editDisplayName" placeholder="e.g., Bank Transfer (USD)">
+        </div>
+        <div id="dynamicFields">
+          <!-- Dynamic fields based on type -->
+        </div>
+        <div class="form-group">
+          <label>Instructions for Donors</label>
+          <textarea id="editInstructions" rows="2" placeholder="e.g., Please include your email in the transfer description."></textarea>
+        </div>
+        <div class="form-group">
+          <label style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer;">
+            <div class="toggle" id="editActiveToggle" onclick="this.classList.toggle('active')">
+              <div class="toggle-thumb"></div>
+            </div>
+            <span>Active</span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveMethod()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Check login
+    if (localStorage.getItem('adminLoggedIn') !== 'true') {
+      window.location.href = '/admin/login.html';
+    }
+    
+    // Default payment methods
+    const defaultPaymentMethods = [
+      {
+        id: 1,
+        type: 'bank_transfer',
+        name: 'Bank Transfer (USD)',
+        icon: '🏦',
+        description: 'Direct bank transfer',
+        isActive: true,
+        instructions: 'Please include your email in the transfer description. Funds typically clear within 1-3 business days.',
+        details: {
+          bankName: 'Chase Bank',
+          accountName: 'Admirable Souls Foundation',
+          accountNumber: '000123456789',
+          routingNumber: '021000021',
+          swiftCode: 'CHASUS33',
+          country: 'United States'
+        }
+      },
+      {
+        id: 2,
+        type: 'paypal',
+        name: 'PayPal',
+        icon: '💳',
+        description: 'Fast and secure payment',
+        isActive: true,
+        instructions: 'Click the PayPal button or send directly to our PayPal email.',
+        details: {
+          email: 'donations@admirablesouls.site'
+        }
+      },
+      {
+        id: 3,
+        type: 'crypto_btc',
+        name: 'Bitcoin (BTC)',
+        icon: '₿',
+        description: 'Cryptocurrency payment',
+        isActive: true,
+        instructions: 'Send only BTC to this address. Double-check the address before sending.',
+        details: {
+          address: 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh',
+          network: 'Bitcoin'
+        }
+      },
+      {
+        id: 4,
+        type: 'crypto_eth',
+        name: 'Ethereum (ETH)',
+        icon: 'Ξ',
+        description: 'Cryptocurrency payment',
+        isActive: true,
+        instructions: 'Send only ETH to this address. Double-check the address before sending.',
+        details: {
+          address: '0x71C7656EC7ab88b098defB751B7401B5f6d8976F',
+          network: 'Ethereum'
+        }
+      },
+      {
+        id: 5,
+        type: 'crypto_usdt',
+        name: 'USDT (TRC20)',
+        icon: '💎',
+        description: 'Stablecoin payment',
+        isActive: true,
+        instructions: 'Send only USDT on TRC20 network. Double-check the address before sending.',
+        details: {
+          address: 'TJp3f5G7H8K9L0M1N2O3P4Q5R6S7T8U9V0W1X2Y3Z4',
+          network: 'TRC20'
+        }
+      },
+      {
+        id: 6,
+        type: 'crypto_usdc',
+        name: 'USDC (ERC20)',
+        icon: '💵',
+        description: 'Stablecoin payment',
+        isActive: true,
+        instructions: 'Send only USDC on ERC20 network. Double-check the address before sending.',
+        details: {
+          address: '0xA1B2C3D4E5F6789012345678901234567890ABCD',
+          network: 'ERC20'
+        }
+      }
+    ];
+    
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+      // Load payment methods
+      let methods = JSON.parse(localStorage.getItem('paymentMethods') || 'null');
+      if (!methods) {
+        methods = defaultPaymentMethods;
+        localStorage.setItem('paymentMethods', JSON.stringify(methods));
+      }
+      
+      renderPaymentMethods();
+      updateStats();
+    });
+    
+    // Tab navigation
+    function showTab(tab) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.mobile-nav button').forEach(el => el.classList.remove('active'));
+      
+      document.getElementById(tab + '-tab').classList.add('active');
+      event.target.classList.add('active');
+    }
+    
+    // Render payment methods
+    function renderPaymentMethods() {
+      const methods = JSON.parse(localStorage.getItem('paymentMethods') || '[]');
+      const container = document.getElementById('paymentMethodsList');
+      
+      container.innerHTML = methods.map(method => `
+        <div class="payment-method">
+          <div class="payment-method-info">
+            <div class="payment-method-icon">${method.icon}</div>
+            <div>
+              <h4>
+                ${method.name}
+                ${method.isActive 
+                  ? '<span class="badge badge-success">Active</span>' 
+                  : '<span class="badge badge-danger">Inactive</span>'}
+              </h4>
+              <p>${method.description}</p>
+            </div>
+          </div>
+          <div class="payment-method-actions">
+            <div class="toggle ${method.isActive ? 'active' : ''}" onclick="toggleMethod(${method.id})">
+              <div class="toggle-thumb"></div>
+            </div>
+            <button class="icon-btn" onclick="editMethod(${method.id})">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+    
+    // Toggle method
+    function toggleMethod(id) {
+      const methods = JSON.parse(localStorage.getItem('paymentMethods') || '[]');
+      const method = methods.find(m => m.id === id);
+      if (method) {
+        method.isActive = !method.isActive;
+        localStorage.setItem('paymentMethods', JSON.stringify(methods));
+        renderPaymentMethods();
+      }
+    }
+    
+    // Edit method
+    function editMethod(id) {
+      const methods = JSON.parse(localStorage.getItem('paymentMethods') || '[]');
+      const method = methods.find(m => m.id === id);
+      if (!method) return;
+      
+      document.getElementById('editMethodId').value = id;
+      document.getElementById('editMethodType').value = method.type;
+      document.getElementById('editDisplayName').value = method.name;
+      document.getElementById('editInstructions').value = method.instructions || '';
+      
+      const toggle = document.getElementById('editActiveToggle');
+      toggle.classList.toggle('active', method.isActive);
+      
+      updateFormFields();
+      
+      // Fill in dynamic fields
+      if (method.details) {
+        Object.keys(method.details).forEach(key => {
+          const input = document.getElementById('edit' + key.charAt(0).toUpperCase() + key.slice(1));
+          if (input) input.value = method.details[key];
+        });
+      }
+      
+      document.getElementById('editModal').classList.add('active');
+    }
+    
+    // Update form fields based on type
+    function updateFormFields() {
+      const type = document.getElementById('editMethodType').value;
+      const container = document.getElementById('dynamicFields');
+      
+      let fields = '';
+      
+      if (type === 'bank_transfer') {
+        fields = `
+          <div class="form-row">
+            <div class="form-group">
+              <label>Bank Name</label>
+              <input type="text" id="editBankName" placeholder="Chase Bank">
+            </div>
+            <div class="form-group">
+              <label>Account Name</label>
+              <input type="text" id="editAccountName" placeholder="Admirable Souls Foundation">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Account Number</label>
+              <input type="text" id="editAccountNumber" placeholder="000123456789">
+            </div>
+            <div class="form-group">
+              <label>Routing Number</label>
+              <input type="text" id="editRoutingNumber" placeholder="021000021">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>SWIFT Code</label>
+              <input type="text" id="editSwiftCode" placeholder="CHASUS33">
+            </div>
+            <div class="form-group">
+              <label>Country</label>
+              <input type="text" id="editCountry" placeholder="United States">
+            </div>
+          </div>
+        `;
+      } else if (type === 'paypal') {
+        fields = `
+          <div class="form-group">
+            <label>PayPal Email</label>
+            <input type="email" id="editEmail" placeholder="donations@admirablesouls.site">
+          </div>
+        `;
+      } else if (type.startsWith('crypto_')) {
+        const network = type === 'crypto_btc' ? 'Bitcoin' : 
+                       type === 'crypto_eth' ? 'Ethereum' :
+                       type === 'crypto_usdt' ? 'TRC20' : 'ERC20';
+        fields = `
+          <div class="form-group">
+            <label>Wallet Address</label>
+            <input type="text" id="editAddress" placeholder="Enter wallet address">
+          </div>
+          <div class="form-group">
+            <label>Network</label>
+            <input type="text" id="editNetwork" value="${network}" readonly style="background: var(--bg-primary);">
+          </div>
+        `;
+      }
+      
+      container.innerHTML = fields;
+    }
+    
+    // Save method
+    function saveMethod() {
+      const id = parseInt(document.getElementById('editMethodId').value);
+      const methods = JSON.parse(localStorage.getItem('paymentMethods') || '[]');
+      const methodIndex = methods.findIndex(m => m.id === id);
+      
+      if (methodIndex === -1) return;
+      
+      const method = methods[methodIndex];
+      method.type = document.getElementById('editMethodType').value;
+      method.name = document.getElementById('editDisplayName').value;
+      method.instructions = document.getElementById('editInstructions').value;
+      method.isActive = document.getElementById('editActiveToggle').classList.contains('active');
+      
+      // Update details
+      method.details = {};
+      if (method.type === 'bank_transfer') {
+        method.details.bankName = document.getElementById('editBankName').value;
+        method.details.accountName = document.getElementById('editAccountName').value;
+        method.details.accountNumber = document.getElementById('editAccountNumber').value;
+        method.details.routingNumber = document.getElementById('editRoutingNumber').value;
+        method.details.swiftCode = document.getElementById('editSwiftCode').value;
+        method.details.country = document.getElementById('editCountry').value;
+      } else if (method.type === 'paypal') {
+        method.details.email = document.getElementById('editEmail').value;
+      } else if (method.type.startsWith('crypto_')) {
+        method.details.address = document.getElementById('editAddress').value;
+        method.details.network = document.getElementById('editNetwork').value;
+      }
+      
+      localStorage.setItem('paymentMethods', JSON.stringify(methods));
+      renderPaymentMethods();
+      closeModal();
+    }
+    
+    // Modal
+    function openModal() {
+      document.getElementById('editMethodId').value = '';
+      document.getElementById('editMethodType').value = 'bank_transfer';
+      document.getElementById('editDisplayName').value = '';
+      document.getElementById('editInstructions').value = '';
+      document.getElementById('editActiveToggle').classList.add('active');
+      updateFormFields();
+      document.getElementById('editModal').classList.add('active');
+    }
+    
+    function closeModal() {
+      document.getElementById('editModal').classList.remove('active');
+    }
+    
+    // Update stats
+    function updateStats() {
+      const donations = JSON.parse(localStorage.getItem('donations') || '[]');
+      const donors = JSON.parse(localStorage.getItem('donors') || '[]');
+      
+      const totalAmount = donations.reduce((sum, d) => sum + (d.amount || 0), 0);
+      const avgDonation = donations.length > 0 ? Math.round(totalAmount / donations.length) : 0;
+      
+      document.getElementById('totalDonations').textContent = donations.length;
+      document.getElementById('totalDonors').textContent = donors.length;
+      document.getElementById('totalAmount').textContent = '$' + totalAmount.toLocaleString();
+      document.getElementById('avgDonation').textContent = '$' + avgDonation.toLocaleString();
+      
+      // Recent donations
+      const recentContainer = document.getElementById('recentDonations');
+      if (donations.length > 0) {
+        recentContainer.innerHTML = donations.slice(0, 5).map(d => `
+          <div class="payment-method" style="margin-bottom: 0.5rem;">
+            <div class="payment-method-info">
+              <div class="payment-method-icon" style="font-size: 1rem;">💝</div>
+              <div>
+                <h4 style="font-size: 0.9rem;">${d.guestFirstName || d.firstName || 'Anonymous'} ${d.guestLastName || d.lastName || ''}</h4>
+                <p style="font-size: 0.8rem;">${d.purposeLabel || d.purpose} • ${new Date(d.date).toLocaleDateString()}</p>
+              </div>
+            </div>
+            <div style="color: var(--accent); font-weight: 600;">$${d.amount}</div>
+          </div>
+        `).join('');
+      }
+    }
+    
+    // Save settings
+    function saveSettings() {
+      alert('Settings saved successfully!');
+    }
+    
+    // Logout
+    function logout() {
+      localStorage.removeItem('adminLoggedIn');
+      window.location.href = '/admin/login.html';
+    }
+    
+    // Close modal on overlay click
+    document.getElementById('editModal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+  </script>
+</body>
+</html>
